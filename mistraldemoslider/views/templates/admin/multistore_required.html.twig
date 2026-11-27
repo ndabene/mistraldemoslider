@@ -1,0 +1,22 @@
+{#**
+ * MIT License — Copyright © 2026 Nicolas Dabène
+ * SPDX-License-Identifier: MIT
+ *
+ * Ne pas utiliser en production. Ceci est expérimental.
+ *#}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% trans_default_domain 'Modules.Mistraldemoslider.Admin' %}
+
+{% block content %}
+    <div class="alert alert-warning" role="alert">
+        <p class="mb-0">
+            <strong lang="fr">Ne pas utiliser en production. Ceci est expérimental.</strong>
+            <span class="d-block small">{{ 'Ne pas utiliser en production. Ceci est expérimental.'|trans }}</span>
+        </p>
+    </div>
+    <div class="alert alert-info" role="alert">
+        <p class="mb-0">
+            {{ 'Ce module gère les slides par boutique. Veuillez sélectionner une boutique précise dans le sélecteur de boutique (en haut à droite), plutôt que « Toutes les boutiques » ou un groupe de boutiques.'|trans }}
+        </p>
+    </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{
+    "name": "mistraldemoslider/mistral-demo-slider",
+    "description": "Carrousel d'images expérimental pour la page d'accueil (PrestaShop 9.1). Ne pas utiliser en production. Ceci est expérimental.",
+    "type": "prestashop-module",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nicolas Dabène"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "PrestaShop\\Module\\Mistraldemoslider\\": "src/"
+        },
+        "classmap": [
+            "mistraldemoslider.php"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "optimize-autoloader": true,
+        "classmap-authoritative": true,
+        "prepend-autoloader": false
+    }
+}

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="fr-FR" target-language="fr-FR" datatype="plaintext" original="file.ext">
+    <body>
+        <trans-unit id="1" resname="Ne pas utiliser en production. Ceci est expérimental.">
+            <source>Ne pas utiliser en production. Ceci est expérimental.</source>
+            <target>Ne pas utiliser en production. Ceci est expérimental.</target>
+        </trans-unit>
+        <trans-unit id="2" resname="Mistral Demo Slider">
+            <source>Mistral Demo Slider</source>
+            <target>Mistral Demo Slider</target>
+        </trans-unit>
+        <trans-unit id="3" resname="Slides de la boutique">
+            <source>Slides de la boutique</source>
+            <target>Slides de la boutique</target>
+        </trans-unit>
+        <trans-unit id="4" resname="Ajouter une slide">
+            <source>Ajouter une slide</source>
+            <target>Ajouter une slide</target>
+        </trans-unit>
+        <trans-unit id="5" resname="Quota atteint (10 slides maximum par boutique, actives ou non).">
+            <source>Quota atteint (10 slides maximum par boutique, actives ou non).</source>
+            <target>Quota atteint (10 slides maximum par boutique, actives ou non).</target>
+        </trans-unit>
+        <trans-unit id="6" resname="Aucune slide. Le carrousel n’apparaît pas sur la page d’accueil.">
+            <source>Aucune slide. Le carrousel n’apparaît pas sur la page d’accueil.</source>
+            <target>Aucune slide. Le carrousel n’apparaît pas sur la page d’accueil.</target>
+        </trans-unit>
+        <trans-unit id="7" resname="Image">
+            <source>Image</source>
+            <target>Image</target>
+        </trans-unit>
+        <trans-unit id="8" resname="Titre (langue par défaut)">
+            <source>Titre (langue par défaut)</source>
+            <target>Titre (langue par défaut)</target>
+        </trans-unit>
+        <trans-unit id="9" resname="URL">
+            <source>URL</source>
+            <target>URL</target>
+        </trans-unit>
+        <trans-unit id="10" resname="État">
+            <source>État</source>
+            <target>État</target>
+        </trans-unit>
+        <trans-unit id="11" resname="Actions">
+            <source>Actions</source>
+            <target>Actions</target>
+        </trans-unit>
+        <trans-unit id="12" resname="Active">
+            <source>Active</source>
+            <target>Active</target>
+        </trans-unit>
+        <trans-unit id="13" resname="Désactivée">
+            <source>Désactivée</source>
+            <target>Désactivée</target>
+        </trans-unit>
+        <trans-unit id="14" resname="Modifier">
+            <source>Modifier</source>
+            <target>Modifier</target>
+        </trans-unit>
+        <trans-unit id="15" resname="Désactiver">
+            <source>Désactiver</source>
+            <target>Désactiver</target>
+        </trans-unit>
+        <trans-unit id="16" resname="Activer">
+            <source>Activer</source>
+            <target>Activer</target>
+        </trans-unit>
+        <trans-unit id="17" resname="Monter">
+            <source>Monter</source>
+            <target>Monter</target>
+        </trans-unit>
+        <trans-unit id="18" resname="Descendre">
+            <source>Descendre</source>
+            <target>Descendre</target>
+        </trans-unit>
+        <trans-unit id="19" resname="Monter la slide n° %s">
+            <source>Monter la slide n° %s</source>
+            <target>Monter la slide n° %s</target>
+        </trans-unit>
+        <trans-unit id="20" resname="Descendre la slide n° %s">
+            <source>Descendre la slide n° %s</source>
+            <target>Descendre la slide n° %s</target>
+        </trans-unit>
+        <trans-unit id="21" resname="Supprimer">
+            <source>Supprimer</source>
+            <target>Supprimer</target>
+        </trans-unit>
+        <trans-unit id="22" resname="Supprimer définitivement cette slide et son image ?">
+            <source>Supprimer définitivement cette slide et son image ?</source>
+            <target>Supprimer définitivement cette slide et son image ?</target>
+        </trans-unit>
+        <trans-unit id="23" resname="Ce module gère les slides par boutique. Veuillez sélectionner une boutique précise dans le sélecteur de boutique (en haut à droite), plutôt que « Toutes les boutiques » ou un groupe de boutiques.">
+            <source>Ce module gère les slides par boutique. Veuillez sélectionner une boutique précise dans le sélecteur de boutique (en haut à droite), plutôt que « Toutes les boutiques » ou un groupe de boutiques.</source>
+            <target>Ce module gère les slides par boutique. Veuillez sélectionner une boutique précise dans le sélecteur de boutique (en haut à droite), plutôt que « Toutes les boutiques » ou un groupe de boutiques.</target>
+        </trans-unit>
+        <trans-unit id="24" resname="Nouvelle slide">
+            <source>Nouvelle slide</source>
+            <target>Nouvelle slide</target>
+        </trans-unit>
+        <trans-unit id="25" resname="Modifier la slide">
+            <source>Modifier la slide</source>
+            <target>Modifier la slide</target>
+        </trans-unit>
+        <trans-unit id="26" resname="Enregistrer">
+            <source>Enregistrer</source>
+            <target>Enregistrer</target>
+        </trans-unit>
+        <trans-unit id="27" resname="Annuler">
+            <source>Annuler</source>
+            <target>Annuler</target>
+        </trans-unit>
+        <trans-unit id="28" resname="URL (facultative)">
+            <source>URL (facultative)</source>
+            <target>URL (facultative)</target>
+        </trans-unit>
+        <trans-unit id="29" resname="Titre (%language%)">
+            <source>Titre (%language%)</source>
+            <target>Titre (%language%)</target>
+        </trans-unit>
+        <trans-unit id="30" resname="Texte alternatif (%language%)">
+            <source>Texte alternatif (%language%)</source>
+            <target>Texte alternatif (%language%)</target>
+        </trans-unit>
+        <trans-unit id="31" resname="L’image est obligatoire.">
+            <source>L’image est obligatoire.</source>
+            <target>L’image est obligatoire.</target>
+        </trans-unit>
+        <trans-unit id="32" resname="Image refusée : %s">
+            <source>Image refusée : %s</source>
+            <target>Image refusée : %s</target>
+        </trans-unit>
+        <trans-unit id="33" resname="URL refusée : %s">
+            <source>URL refusée : %s</source>
+            <target>URL refusée : %s</target>
+        </trans-unit>
+        <trans-unit id="34" resname="Champ invalide : %s">
+            <source>Champ invalide : %s</source>
+            <target>Champ invalide : %s</target>
+        </trans-unit>
+        <trans-unit id="35" resname="Quota atteint : 10 slides maximum par boutique.">
+            <source>Quota atteint : 10 slides maximum par boutique.</source>
+            <target>Quota atteint : 10 slides maximum par boutique.</target>
+        </trans-unit>
+        <trans-unit id="36" resname="Slide créée.">
+            <source>Slide créée.</source>
+            <target>Slide créée.</target>
+        </trans-unit>
+        <trans-unit id="37" resname="Slide mise à jour.">
+            <source>Slide mise à jour.</source>
+            <target>Slide mise à jour.</target>
+        </trans-unit>
+        <trans-unit id="38" resname="État de la slide mis à jour.">
+            <source>État de la slide mis à jour.</source>
+            <target>État de la slide mis à jour.</target>
+        </trans-unit>
+        <trans-unit id="39" resname="Ordre mis à jour.">
+            <source>Ordre mis à jour.</source>
+            <target>Ordre mis à jour.</target>
+        </trans-unit>
+        <trans-unit id="40" resname="Slide supprimée.">
+            <source>Slide supprimée.</source>
+            <target>Slide supprimée.</target>
+        </trans-unit>
+        <trans-unit id="41" resname="Le texte alternatif est obligatoire dans la langue par défaut.">
+            <source>Le texte alternatif est obligatoire dans la langue par défaut.</source>
+            <target>Le texte alternatif est obligatoire dans la langue par défaut.</target>
+        </trans-unit>
+        <trans-unit id="42" resname="JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.">
+            <source>JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.</source>
+            <target>JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.</target>
+        </trans-unit>
+        <trans-unit id="43" resname="Laisser vide pour conserver l’image actuelle.">
+            <source>Laisser vide pour conserver l’image actuelle.</source>
+            <target>Laisser vide pour conserver l’image actuelle.</target>
+        </trans-unit>
+        <trans-unit id="44" resname="Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.">
+            <source>Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.</source>
+            <target>Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.</target>
+        </trans-unit>
+    </body>
+  </file>
+</xliff>

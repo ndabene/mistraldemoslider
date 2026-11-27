@@ -1,0 +1,54 @@
+{#**
+ * MIT License — Copyright © 2026 Nicolas Dabène
+ * SPDX-License-Identifier: MIT
+ *
+ * Ne pas utiliser en production. Ceci est expérimental.
+ *#}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% trans_default_domain 'Modules.Mistraldemoslider.Admin' %}
+
+{% block content %}
+    <div class="alert alert-warning" role="alert">
+        <p class="mb-0">
+            <strong lang="fr">Ne pas utiliser en production. Ceci est expérimental.</strong>
+            <span class="d-block small">{{ 'Ne pas utiliser en production. Ceci est expérimental.'|trans }}</span>
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-header-title mb-0">
+                {{ is_create ? 'Nouvelle slide'|trans : 'Modifier la slide'|trans }}
+            </h3>
+        </div>
+        <div class="card-body">
+            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+                {{ form_errors(form) }}
+
+                <div class="form-group">
+                    {{ form_row(form.image) }}
+                    <p class="form-text text-muted">
+                        {{ 'JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.'|trans }}
+                        {% if not is_create %}{{ 'Laisser vide pour conserver l’image actuelle.'|trans }}{% endif %}
+                    </p>
+                </div>
+
+                {{ form_row(form.url) }}
+                <p class="form-text text-muted">
+                    {{ 'Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.'|trans }}
+                </p>
+
+                {% for field in form.children %}
+                    {% if field.vars.name starts with 'title_' or field.vars.name starts with 'alt_' %}
+                        {{ form_row(field) }}
+                    {% endif %}
+                {% endfor %}
+
+                <div class="form-group mt-3">
+                    <button type="submit" class="btn btn-primary">{{ 'Enregistrer'|trans }}</button>
+                    <a href="{{ cancel_url }}" class="btn btn-outline-secondary">{{ 'Annuler'|trans }}</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}

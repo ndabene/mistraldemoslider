@@ -1,0 +1,89 @@
+# Routes admin du module mistraldemoslider (PrestaShop 9.1).
+# Le chargeur YamlModuleLoader préfixe automatiquement ces chemins par /modules.
+# _legacy_controller référence l'onglet AdminMistraldemoslider installé avec le
+# module : les attributs AdminSecurity s'appuient dessus pour les permissions
+# natives (read / create / update / delete) vérifiées sur chaque route.
+
+admin_mistraldemoslider_configure:
+  path: /mistraldemoslider/configure
+  methods: [GET]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::configureAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+
+admin_mistraldemoslider_slide_create:
+  path: /mistraldemoslider/slide/create
+  methods: [GET]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::createAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+
+admin_mistraldemoslider_slide_create_process:
+  path: /mistraldemoslider/slide/create
+  methods: [POST]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::createProcessAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+
+admin_mistraldemoslider_slide_edit:
+  path: /mistraldemoslider/slide/{idSlide}/edit
+  methods: [GET]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::editAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+
+
+admin_mistraldemoslider_slide_edit_process:
+  path: /mistraldemoslider/slide/{idSlide}/edit
+  methods: [POST]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::editProcessAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+
+
+admin_mistraldemoslider_slide_media:
+  path: /mistraldemoslider/slide/{idSlide}/media
+  methods: [GET]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::mediaAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+
+
+admin_mistraldemoslider_slide_toggle:
+  path: /mistraldemoslider/slide/{idSlide}/toggle
+  methods: [POST]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::toggleAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+
+
+admin_mistraldemoslider_slide_move:
+  path: /mistraldemoslider/slide/{idSlide}/move
+  methods: [POST]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::moveAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+
+
+admin_mistraldemoslider_slide_delete:
+  path: /mistraldemoslider/slide/{idSlide}/delete
+  methods: [POST]
+  defaults:
+    _controller: 'PrestaShop\Module\Mistraldemoslider\Controller\Admin\ConfigureController::deleteAction'
+    _legacy_controller: AdminMistraldemoslider
+    _legacy_link: AdminMistraldemoslider
+  requirements:
+    idSlide: \d+

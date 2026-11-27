@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="fr-FR" target-language="fr-FR" datatype="plaintext" original="file.ext">
+    <body>
+        <trans-unit id="1" resname="Carrousel d’images">
+            <source>Carrousel d’images</source>
+            <target>Carrousel d’images</target>
+        </trans-unit>
+        <trans-unit id="2" resname="Diapositive précédente">
+            <source>Diapositive précédente</source>
+            <target>Diapositive précédente</target>
+        </trans-unit>
+        <trans-unit id="3" resname="Diapositive suivante">
+            <source>Diapositive suivante</source>
+            <target>Diapositive suivante</target>
+        </trans-unit>
+        <trans-unit id="4" resname="Diapositive %s sur %s">
+            <source>Diapositive %s sur %s</source>
+            <target>Diapositive %s sur %s</target>
+        </trans-unit>
+        <trans-unit id="5" resname="diapositive">
+            <source>diapositive</source>
+            <target>diapositive</target>
+        </trans-unit>
+    </body>
+  </file>
+</xliff>

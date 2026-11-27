@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    public: true
+    autowire: true
+    autoconfigure: true
+    bind:
+      $dbPrefix: '%database_prefix%'
+
+  PrestaShop\Module\Mistraldemoslider\:
+    resource: '../src/'
+    exclude: '../src/{Exception}'
+
+  PrestaShop\Module\Mistraldemoslider\Service\ShopGuard:
+    arguments:
+      $shopContext: '@prestashop.adapter.shop.context'

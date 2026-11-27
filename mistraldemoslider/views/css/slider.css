@@ -1,0 +1,105 @@
+/**
+ * MIT License — Copyright © 2026 Nicolas Dabène
+ * SPDX-License-Identifier: MIT
+ *
+ * mistral-demo-slider — styles isolés du carrousel (préfixe mistraldemoslider__).
+ * Sans JS, toutes les slides sont visibles (empilées) et aucun contrôle
+ * n'est rendu visible. Responsive de 320 px à grand écran.
+ */
+
+.mistraldemoslider {
+    position: relative;
+    margin: 0 0 1rem;
+    max-width: 100%;
+}
+
+.mistraldemoslider__viewport {
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.mistraldemoslider__track {
+    display: flex;
+    flex-wrap: nowrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    transition: transform 0.3s ease-in-out;
+    will-change: transform;
+}
+
+.mistraldemoslider__slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Les slides masquées (JS actif) sont retirées de l'arbre d'accessibilité
+   et de l'ordre de tabulation via l'attribut hidden. */
+.mistraldemoslider__slide[hidden] {
+    display: none;
+}
+
+.mistraldemoslider__link {
+    display: block;
+}
+
+.mistraldemoslider__image {
+    display: block;
+    width: 100%;
+    height: auto; /* dimensions réservées via width/height : pas de CLS */
+}
+
+.mistraldemoslider__title {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+}
+
+.mistraldemoslider__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.mistraldemoslider__btn {
+    appearance: none;
+    border: 1px solid #6c757d;
+    border-radius: 4px;
+    background: #fff;
+    color: #212529;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.mistraldemoslider__btn:hover {
+    background: #f1f3f5;
+}
+
+/* Focus visible et stable. */
+.mistraldemoslider__btn:focus-visible,
+.mistraldemoslider__link:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 2px;
+}
+
+.mistraldemoslider__status {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #495057;
+}
+
+@media (max-width: 480px) {
+    .mistraldemoslider__btn {
+        padding: 0.4rem 0.6rem;
+    }
+}
+
+/* Respect de prefers-reduced-motion : pas d'animation de transition. */
+@media (prefers-reduced-motion: reduce) {
+    .mistraldemoslider__track {
+        transition: none;
+    }
+}
