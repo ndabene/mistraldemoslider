@@ -21,14 +21,14 @@
             {% if count_slides < max_slides %}
                 <a class="btn btn-primary" href="{{ create_url }}">{{ 'Ajouter une slide'|trans }}</a>
             {% else %}
-                <span class="badge badge-secondary">{{ 'Quota atteint (10 slides maximum par boutique, actives ou non).'|trans }}</span>
+                <span class="badge rounded-pill bg-secondary">{{ 'Quota atteint (10 slides maximum par boutique, actives ou non).'|trans }}</span>
             {% endif %}
         </div>
         <div class="card-body">
             {% if slides is empty %}
                 <p class="text-muted mb-0">{{ 'Aucune slide. Le carrousel n’apparaît pas sur la page d’accueil.'|trans }}</p>
             {% else %}
-                <table class="table" id="mistraldemoslider-list">
+                <table class="table table-hover align-middle" id="mistraldemoslider-list">
                     <thead>
                         <tr>
                             <th scope="col">#</th>
@@ -36,32 +36,37 @@
                             <th scope="col">{{ 'Titre (langue par défaut)'|trans }}</th>
                             <th scope="col">{{ 'URL'|trans }}</th>
                             <th scope="col">{{ 'État'|trans }}</th>
-                            <th scope="col">{{ 'Actions'|trans }}</th>
+                            <th scope="col" class="text-end">{{ 'Actions'|trans }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for slide in slides %}
                             <tr>
                                 <td>{{ slide.position }}</td>
-                                <td><img src="{{ slide.image_url }}" alt="" width="96" height="auto" style="max-height:64px;width:auto"></td>
+                                <td><img src="{{ slide.image_url }}" alt="" class="img-thumbnail" style="max-width:96px;max-height:64px"></td>
                                 <td>{{ slide.title }}</td>
                                 <td>{{ slide.url }}</td>
                                 <td>
                                     {% if slide.active %}
-                                        <span class="badge badge-success">{{ 'Active'|trans }}</span>
+                                        <span class="badge rounded-pill bg-success">{{ 'Active'|trans }}</span>
                                     {% else %}
-                                        <span class="badge badge-secondary">{{ 'Désactivée'|trans }}</span>
+                                        <span class="badge rounded-pill bg-secondary">{{ 'Désactivée'|trans }}</span>
                                     {% endif %}
                                 </td>
                                 <td>
-                                    <div class="d-flex flex-wrap gap-1">
+                                    <div class="d-flex flex-wrap gap-1 justify-content-end">
                                         <a class="btn btn-sm btn-outline-primary"
-                                           href="{{ path('admin_mistraldemoslider_slide_edit', {idSlide: slide.id_slide}) }}">{{ 'Modifier'|trans }}</a>
+                                           href="{{ path('admin_mistraldemoslider_slide_edit', {idSlide: slide.id_slide}) }}"
+                                           title="{{ 'Modifier'|trans }}" aria-label="{{ 'Modifier'|trans }}">
+                                            <i class="material-icons" aria-hidden="true">edit</i>
+                                        </a>
 
                                         <form method="post" action="{{ path('admin_mistraldemoslider_slide_toggle', {idSlide: slide.id_slide}) }}">
                                             <input type="hidden" name="_token" value="{{ slide.token_toggle }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-secondary">
-                                                {{ slide.active ? 'Désactiver'|trans : 'Activer'|trans }}
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary"
+                                                    title="{{ slide.active ? 'Désactiver'|trans : 'Activer'|trans }}"
+                                                    aria-label="{{ slide.active ? 'Désactiver'|trans : 'Activer'|trans }}">
+                                                <i class="material-icons" aria-hidden="true">{{ slide.active ? 'toggle_on' : 'toggle_off' }}</i>
                                             </button>
                                         </form>
 
@@ -71,7 +76,9 @@
                                             <button type="submit" class="btn btn-sm btn-outline-secondary"
                                                     {% if not slide.can_move_up %}disabled{% endif %}
                                                     aria-label="{{ 'Monter la slide n° %s'|trans({ '%s': slide.position }) }}"
-                                                    title="{{ 'Monter'|trans }}">↑</button>
+                                                    title="{{ 'Monter'|trans }}">
+                                                <i class="material-icons" aria-hidden="true">arrow_upward</i>
+                                            </button>
                                         </form>
                                         <form method="post" action="{{ path('admin_mistraldemoslider_slide_move', {idSlide: slide.id_slide}) }}">
                                             <input type="hidden" name="_token" value="{{ slide.token_move }}">
@@ -79,13 +86,18 @@
                                             <button type="submit" class="btn btn-sm btn-outline-secondary"
                                                     {% if not slide.can_move_down %}disabled{% endif %}
                                                     aria-label="{{ 'Descendre la slide n° %s'|trans({ '%s': slide.position }) }}"
-                                                    title="{{ 'Descendre'|trans }}">↓</button>
+                                                    title="{{ 'Descendre'|trans }}">
+                                                <i class="material-icons" aria-hidden="true">arrow_downward</i>
+                                            </button>
                                         </form>
 
                                         <form method="post" action="{{ path('admin_mistraldemoslider_slide_delete', {idSlide: slide.id_slide}) }}"
                                               onsubmit="return confirm('{{ 'Supprimer définitivement cette slide et son image ?'|trans|e('js') }}');">
                                             <input type="hidden" name="_token" value="{{ slide.token_delete }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">{{ 'Supprimer'|trans }}</button>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                    title="{{ 'Supprimer'|trans }}" aria-label="{{ 'Supprimer'|trans }}">
+                                                <i class="material-icons" aria-hidden="true">delete</i>
+                                            </button>
                                         </form>
                                     </div>
                                 </td>

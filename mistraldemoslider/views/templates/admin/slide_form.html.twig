@@ -6,6 +6,8 @@
  *#}
 {% extends '@PrestaShop/Admin/layout.html.twig' %}
 {% trans_default_domain 'Modules.Mistraldemoslider.Admin' %}
+{# Thème de formulaire UI kit du back-office PrestaShop (label + widget + aide + erreurs). #}
+{% form_theme form '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit.html.twig' %}
 
 {% block content %}
     <div class="alert alert-warning" role="alert">
@@ -22,27 +24,19 @@
             </h3>
         </div>
         <div class="card-body">
-            {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'form-horizontal'}}) }}
                 {{ form_errors(form) }}
 
-                <div class="form-group">
-                    {{ form_row(form.image) }}
-                    <p class="form-text text-muted">
-                        {{ 'JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.'|trans }}
-                        {% if not is_create %}{{ 'Laisser vide pour conserver l’image actuelle.'|trans }}{% endif %}
-                    </p>
-                </div>
-
+                {{ form_row(form.image) }}
                 {{ form_row(form.url) }}
-                <p class="form-text text-muted">
-                    {{ 'Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.'|trans }}
-                </p>
 
                 {% for field in form.children %}
                     {% if field.vars.name starts with 'title_' or field.vars.name starts with 'alt_' %}
                         {{ form_row(field) }}
                     {% endif %}
                 {% endfor %}
+
+                {{ form_rest(form) }}
 
                 <div class="form-group mt-3">
                     <button type="submit" class="btn btn-primary">{{ 'Enregistrer'|trans }}</button>

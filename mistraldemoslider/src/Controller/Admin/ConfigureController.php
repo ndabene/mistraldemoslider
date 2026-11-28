@@ -174,7 +174,7 @@ class ConfigureController extends PrestaShopAdminController
 
             return $this->redirectToRoute('admin_mistraldemoslider_configure');
         } catch (InvalidImageException $e) {
-            $form->get('image')->addError(new FormError($this->trans('Image refusée : %s', ['%s' => $e->getMessage()], 'Modules.Mistraldemoslider.Admin')));
+            $form->get('image')->addError(new FormError($this->trans('Image refusée : %s', ['%s' => $this->imageErrorMessage($e)], 'Modules.Mistraldemoslider.Admin')));
 
             return $this->renderSlideForm($form, true);
         } catch (InvalidUrlException $e) {
@@ -285,7 +285,7 @@ class ConfigureController extends PrestaShopAdminController
 
             return $this->redirectToRoute('admin_mistraldemoslider_configure');
         } catch (InvalidImageException $e) {
-            $form->get('image')->addError(new FormError($this->trans('Image refusée : %s', ['%s' => $e->getMessage()], 'Modules.Mistraldemoslider.Admin')));
+            $form->get('image')->addError(new FormError($this->trans('Image refusée : %s', ['%s' => $this->imageErrorMessage($e)], 'Modules.Mistraldemoslider.Admin')));
 
             return $this->renderSlideForm($form, false, $slide);
         } catch (InvalidUrlException $e) {
@@ -468,6 +468,41 @@ class ConfigureController extends PrestaShopAdminController
         }
 
         return $langs;
+    }
+
+    /**
+     * Traduit le code interne de InvalidImageException en message explicite
+     * (les formats acceptés sont strictement JPEG et PNG, vérifiés sur le
+     * contenu réel du fichier par SlideImageService).
+     */
+    private function imageErrorMessage(InvalidImageException $e): string
+    {
+        $domain = 'Modules.Mistraldemoslider.Admin';
+        $code = $e->getMessage();
+
+        if (str_starts_with($code, 'upload_error_')) {
+            return $this->trans('Erreur lors de l’envoi du fichier (code %s).', ['%s' => substr($code, strlen('upload_error_'))], $domain);
+        }
+
+        $messages = [
+            'upload_not_post' => $this->trans('Fichier non reçu via un envoi HTTP valide.', [], $domain),
+            'file_too_large' => $this->trans('Fichier trop volumineux : 5 Mio maximum.', [], $domain),
+            'mime_not_allowed' => $this->trans('Format non autorisé : seuls les fichiers JPEG et PNG sont acceptés.', [], $domain),
+            'not_an_image' => $this->trans('Le fichier n’est pas une image valide.', [], $domain),
+            'dimensions_out_of_range' => $this->trans('Dimensions hors limites : entre 1 et 4096 px par axe.', [], $domain),
+            'too_many_pixels' => $this->trans('Image trop grande : 8 000 000 pixels maximum.', [], $domain),
+            'mime_mismatch' => $this->trans('Le contenu du fichier ne correspond pas au format déclaré.', [], $domain),
+            'not_enough_memory' => $this->trans('Mémoire insuffisante pour traiter cette image.', [], $domain),
+            'unreadable' => $this->trans('Fichier illisible.', [], $domain),
+            'decode_failed' => $this->trans('Image illisible ou corrompue.', [], $domain),
+            'decode_mismatch' => $this->trans('Image illisible ou corrompue.', [], $domain),
+            'reencode_failed' => $this->trans('Le réencodage de l’image a échoué.', [], $domain),
+            'storage_unavailable' => $this->trans('Stockage indisponible.', [], $domain),
+            'bad_filename' => $this->trans('Nom de fichier interne invalide.', [], $domain),
+            'move_failed' => $this->trans('Échec de l’enregistrement du fichier.', [], $domain),
+        ];
+
+        return $messages[$code] ?? $this->trans('Image invalide.', [], $domain);
     }
 
     /**

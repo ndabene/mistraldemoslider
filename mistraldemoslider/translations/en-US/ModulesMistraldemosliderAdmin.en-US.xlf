@@ -174,9 +174,77 @@
             <source>Laisser vide pour conserver l’image actuelle.</source>
             <target>Leave empty to keep the current image.</target>
         </trans-unit>
-        <trans-unit id="44" resname="Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.">
+        <trans-unit id="44" resname="JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. Laisser vide pour conserver l’image actuelle.">
+            <source>JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. Laisser vide pour conserver l’image actuelle.</source>
+            <target>JPEG or PNG, 5 MiB max, between 1 and 4096 px per axis, 8,000,000 pixels max. Leave empty to keep the current image.</target>
+        </trans-unit>
+        <trans-unit id="45" resname="Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.">
             <source>Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.</source>
             <target>Optional: root-relative path starting with &quot;/&quot; (e.g. /promotions) or absolute https://… URL. Empty = image without link.</target>
+        </trans-unit>
+        <trans-unit id="46" resname="Erreur lors de l’envoi du fichier (code %s).">
+            <source>Erreur lors de l’envoi du fichier (code %s).</source>
+            <target>Error while uploading the file (code %s).</target>
+        </trans-unit>
+        <trans-unit id="47" resname="Fichier non reçu via un envoi HTTP valide.">
+            <source>Fichier non reçu via un envoi HTTP valide.</source>
+            <target>File not received through a valid HTTP upload.</target>
+        </trans-unit>
+        <trans-unit id="48" resname="Fichier trop volumineux : 5 Mio maximum.">
+            <source>Fichier trop volumineux : 5 Mio maximum.</source>
+            <target>File too large: 5 MiB max.</target>
+        </trans-unit>
+        <trans-unit id="49" resname="Format non autorisé : seuls les fichiers JPEG et PNG sont acceptés.">
+            <source>Format non autorisé : seuls les fichiers JPEG et PNG sont acceptés.</source>
+            <target>Format not allowed: only JPEG and PNG files are accepted.</target>
+        </trans-unit>
+        <trans-unit id="50" resname="Le fichier n’est pas une image valide.">
+            <source>Le fichier n’est pas une image valide.</source>
+            <target>The file is not a valid image.</target>
+        </trans-unit>
+        <trans-unit id="51" resname="Dimensions hors limites : entre 1 et 4096 px par axe.">
+            <source>Dimensions hors limites : entre 1 et 4096 px par axe.</source>
+            <target>Dimensions out of range: between 1 and 4096 px per axis.</target>
+        </trans-unit>
+        <trans-unit id="52" resname="Image trop grande : 8 000 000 pixels maximum.">
+            <source>Image trop grande : 8 000 000 pixels maximum.</source>
+            <target>Image too large: 8,000,000 pixels max.</target>
+        </trans-unit>
+        <trans-unit id="53" resname="Le contenu du fichier ne correspond pas au format déclaré.">
+            <source>Le contenu du fichier ne correspond pas au format déclaré.</source>
+            <target>The file content does not match the declared format.</target>
+        </trans-unit>
+        <trans-unit id="54" resname="Mémoire insuffisante pour traiter cette image.">
+            <source>Mémoire insuffisante pour traiter cette image.</source>
+            <target>Not enough memory to process this image.</target>
+        </trans-unit>
+        <trans-unit id="55" resname="Fichier illisible.">
+            <source>Fichier illisible.</source>
+            <target>Unreadable file.</target>
+        </trans-unit>
+        <trans-unit id="56" resname="Image illisible ou corrompue.">
+            <source>Image illisible ou corrompue.</source>
+            <target>Unreadable or corrupted image.</target>
+        </trans-unit>
+        <trans-unit id="57" resname="Le réencodage de l’image a échoué.">
+            <source>Le réencodage de l’image a échoué.</source>
+            <target>Image re-encoding failed.</target>
+        </trans-unit>
+        <trans-unit id="58" resname="Stockage indisponible.">
+            <source>Stockage indisponible.</source>
+            <target>Storage unavailable.</target>
+        </trans-unit>
+        <trans-unit id="59" resname="Nom de fichier interne invalide.">
+            <source>Nom de fichier interne invalide.</source>
+            <target>Invalid internal filename.</target>
+        </trans-unit>
+        <trans-unit id="60" resname="Échec de l’enregistrement du fichier.">
+            <source>Échec de l’enregistrement du fichier.</source>
+            <target>Failed to save the file.</target>
+        </trans-unit>
+        <trans-unit id="61" resname="Image invalide.">
+            <source>Image invalide.</source>
+            <target>Invalid image.</target>
         </trans-unit>
     </body>
   </file>

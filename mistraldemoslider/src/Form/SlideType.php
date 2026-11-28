@@ -45,12 +45,21 @@ class SlideType extends AbstractType
             'label' => 'Image',
             'required' => $isCreate,
             'mapped' => false,
+            // Le sélecteur de fichiers ne propose que les formats autorisés.
+            'attr' => ['accept' => 'image/jpeg,image/png,.jpg,.jpeg,.png'],
+            'help' => $isCreate
+                ? 'JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. L’image est réencodée par le serveur.'
+                : 'JPEG ou PNG, 5 Mio maximum, entre 1 et 4096 px par axe, 8 000 000 pixels maximum. Laisser vide pour conserver l’image actuelle.',
             'constraints' => [
                 new File([
                     'maxSize' => '5M',
+                    // Double vérification standard PrestaShop : extension du nom
+                    // client + type MIME réel du contenu (finfo côté serveur).
+                    // Messages par défaut de Symfony : traduits en FR par le
+                    // catalogue "validators" du core (les messages custom d'un
+                    // module ne sont pas chargés dans ce domaine).
+                    'extensions' => ['jpg', 'jpeg', 'png'],
                     'mimeTypes' => ['image/jpeg', 'image/png'],
-                    'maxSizeMessage' => 'file_too_large',
-                    'mimeTypesMessage' => 'mime_not_allowed',
                 ]),
             ],
         ]);
@@ -59,7 +68,8 @@ class SlideType extends AbstractType
             'label' => 'URL (facultative)',
             'required' => false,
             'trim' => true,
-            'constraints' => [new Length(['max' => 2048, 'maxMessage' => 'url_too_long'])],
+            'help' => 'Facultative : chemin relatif commençant par « / » (ex. /promotions) ou URL absolue https://… . Vide = image sans lien.',
+            'constraints' => [new Length(['max' => 2048])],
         ]);
 
         foreach ($languages as $lang) {
@@ -70,11 +80,11 @@ class SlideType extends AbstractType
                 'label_translation_parameters' => ['%language%' => $lang['name']],
                 'required' => false,
                 'trim' => true,
-                'constraints' => [new Length(['max' => 160, 'maxMessage' => 'title_too_long'])],
+                'constraints' => [new Length(['max' => 160])],
             ]);
-            $altConstraints = [new Length(['max' => 250, 'maxMessage' => 'alt_too_long'])];
+            $altConstraints = [new Length(['max' => 250])];
             if ($isDefault) {
-                $altConstraints[] = new NotBlank(['message' => 'alt_required_default_lang']);
+                $altConstraints[] = new NotBlank();
             }
             $builder->add('alt_' . $idLang, TextType::class, [
                 'label' => 'Texte alternatif (%language%)',
