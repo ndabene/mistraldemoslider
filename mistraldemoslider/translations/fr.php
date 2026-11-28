@@ -11,4 +11,5 @@ $_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_2b9c257cc68cb632ab8e9
 $_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_dd84d079cf2a6b5bb7bef9297e612f57'] = 'Diapositive précédente';
 $_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_bb8396fed0143f6ca556c9f4a3e6a9b3'] = 'Diapositive suivante';
 $_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_7da0a5f43b54c539711fd302d9da7529'] = 'Diapositive %s sur %s';
+$_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_eda8cf94c7b34ac2363c72b6b7e5e948'] = 'Aller à la diapositive %s';
 $_MODULE['<{mistraldemoslider}prestashop>mistraldemoslider_9de252613a5932e18982378b7fe9a0a1'] = 'diapositive';

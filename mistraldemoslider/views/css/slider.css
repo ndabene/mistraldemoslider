@@ -2,20 +2,39 @@
  * MIT License — Copyright © 2026 Nicolas Dabène
  * SPDX-License-Identifier: MIT
  *
- * mistral-demo-slider — styles isolés du carrousel (préfixe mistraldemoslider__).
- * Sans JS, toutes les slides sont visibles (empilées) et aucun contrôle
- * n'est rendu visible. Responsive de 320 px à grand écran.
+ * mistral-demo-slider — carrousel habillé pour le thème par défaut (hummingbird) :
+ * - le template place le carrousel dans le .container du thème (même grille
+ *   que ps_banner et les autres sections de la page d'accueil) ; la section
+ *   elle-même n'a aucune marge (l'espacement est le gap de .page-content--home) ;
+ * - accent = --bs-primary du thème, rayons = --bs-border-radius ;
+ * - flèches façon carrousel natif Bootstrap du thème : bande verticale de
+ *   15 % de large (cible tactile large), pastille blanche à icône sombre,
+ *   opacité 0.35 -> 1 au survol / focus ;
+ * - indicateurs en barres discrètes sous la bannière, actif en couleur primaire ;
+ * - statut (compteur) masqué visuellement mais annoncé via aria-live.
+ *
+ * Styles isolés (préfixe mistraldemoslider__), aucune dépendance ajoutée.
+ * Sans JS, toutes les slides sont visibles et aucun contrôle n'est actif.
  */
 
 .mistraldemoslider {
+    --mistraldemoslider-accent: var(--bs-primary, #0b69f6);
     position: relative;
-    margin: 0 0 1rem;
+    margin: 0;
     max-width: 100%;
 }
 
+/* Garde-fou : les contrôles rendus avec `hidden` restent masqués même si
+   une feuille du thème ne contient pas le reset [hidden] de Bootstrap. */
+.mistraldemoslider [hidden] {
+    display: none !important;
+}
+
 .mistraldemoslider__viewport {
+    position: relative;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--bs-border-radius, 0.5rem);
+    background: var(--bs-tertiary-bg, #f6f6f6);
 }
 
 .mistraldemoslider__track {
@@ -24,20 +43,28 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.35s ease-in-out;
     will-change: transform;
 }
 
 .mistraldemoslider__slide {
+    /* display explicite : une éventuelle vieille version du JS en cache qui
+       poserait encore `hidden` ne pourra pas masquer les slides. */
+    display: block;
     flex: 0 0 100%;
     min-width: 100%;
     box-sizing: border-box;
 }
 
-/* Les slides masquées (JS actif) sont retirées de l'arbre d'accessibilité
-   et de l'ordre de tabulation via l'attribut hidden. */
-.mistraldemoslider__slide[hidden] {
-    display: none;
+/* Les slides restent toujours dans le flux (flex) : le JS masque les slides
+   inactives via aria-hidden/inert uniquement, jamais via `hidden`, afin que
+   translateX(-N * 100 %) défile bien d'une largeur de viewport par slide. */
+
+/* Sans JS (classe --js posée par le script), les slides s'empilent
+   verticalement : toutes les bannières restent visibles et leurs liens
+   consultables. */
+.mistraldemoslider:not(.mistraldemoslider--js) .mistraldemoslider__track {
+    flex-wrap: wrap;
 }
 
 .mistraldemoslider__link {
@@ -47,59 +74,141 @@
 .mistraldemoslider__image {
     display: block;
     width: 100%;
-    height: auto; /* dimensions réservées via width/height : pas de CLS */
+    height: auto; /* ratio naturel de la bannière (width/height réservés : pas de CLS, pas de recadrage) */
 }
 
-.mistraldemoslider__title {
-    display: block;
-    padding: 0.5rem 0.75rem;
-    font-weight: 600;
-}
+/* --- Flèches : bandes verticales façon carrousel natif du thème --- */
 
-.mistraldemoslider__controls {
+.mistraldemoslider__arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-.mistraldemoslider__btn {
-    appearance: none;
-    border: 1px solid #6c757d;
-    border-radius: 4px;
-    background: #fff;
-    color: #212529;
-    padding: 0.5rem 0.9rem;
-    font: inherit;
+    justify-content: center;
+    width: 15%;
+    min-width: 2.75rem; /* cible tactile >= 44 px même sur petit écran */
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
+    opacity: 0.35;
+    transition: opacity 0.15s ease;
 }
 
-.mistraldemoslider__btn:hover {
-    background: #f1f3f5;
+.mistraldemoslider__arrow:hover,
+.mistraldemoslider__arrow:focus-visible {
+    opacity: 1;
 }
 
-/* Focus visible et stable. */
-.mistraldemoslider__btn:focus-visible,
-.mistraldemoslider__link:focus-visible {
-    outline: 3px solid #0d6efd;
+.mistraldemoslider__arrow--prev {
+    left: 0;
+}
+
+.mistraldemoslider__arrow--next {
+    right: 0;
+}
+
+/* Pastille blanche à icône sombre, comme .carousel-control-*-icon du thème. */
+.mistraldemoslider__arrow-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--bs-white, #fff);
+    color: var(--bs-body-color, #212529);
+    border-radius: var(--bs-border-radius-sm, 0.25rem);
+}
+
+/* --- Pied : indicateurs en barres + statut masqué visuellement --- */
+
+.mistraldemoslider__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+.mistraldemoslider__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.mistraldemoslider__dot {
+    /* barre de 30 x 3 px, zone de clic élargie par des bordures transparentes
+       (comme .carousel-indicators du thème) */
+    box-sizing: content-box;
+    width: 1.875rem;
+    height: 3px;
+    padding: 0;
+    border: 1.25rem solid transparent;
+    border-radius: 2px;
+    background-clip: padding-box;
+    background-color: rgba(33, 37, 41, 0.25);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.mistraldemoslider__dot:hover {
+    background-color: rgba(33, 37, 41, 0.45);
+}
+
+.mistraldemoslider__dot[aria-current="true"] {
+    background-color: var(--mistraldemoslider-accent);
+}
+
+/* Compteur annoncé aux lecteurs d'écran (aria-live), invisible à l'écran. */
+.mistraldemoslider__visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Focus visible et stable --- */
+
+.mistraldemoslider__link:focus-visible,
+.mistraldemoslider__dot:focus-visible {
+    outline: 3px solid var(--mistraldemoslider-accent);
     outline-offset: 2px;
 }
 
-.mistraldemoslider__status {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #495057;
+.mistraldemoslider__arrow:focus-visible {
+    outline: none; /* le focus est rendu sur la pastille + opacité pleine */
 }
 
+.mistraldemoslider__arrow:focus-visible .mistraldemoslider__arrow-icon {
+    outline: 3px solid var(--mistraldemoslider-accent);
+    outline-offset: 2px;
+}
+
+/* Sur petit écran, pastille légèrement réduite (la bande reste la cible). */
 @media (max-width: 480px) {
-    .mistraldemoslider__btn {
-        padding: 0.4rem 0.6rem;
+    .mistraldemoslider__arrow-icon {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .mistraldemoslider__arrow-icon svg {
+        width: 16px;
+        height: 16px;
     }
 }
 
 /* Respect de prefers-reduced-motion : pas d'animation de transition. */
 @media (prefers-reduced-motion: reduce) {
-    .mistraldemoslider__track {
+    .mistraldemoslider__track,
+    .mistraldemoslider__arrow,
+    .mistraldemoslider__dot {
         transition: none;
     }
 }

@@ -18,7 +18,11 @@
             <source>Diapositive %s sur %s</source>
             <target>Slide %s of %s</target>
         </trans-unit>
-        <trans-unit id="5" resname="diapositive">
+        <trans-unit id="5" resname="Aller à la diapositive %s">
+            <source>Aller à la diapositive %s</source>
+            <target>Go to slide %s</target>
+        </trans-unit>
+        <trans-unit id="6" resname="diapositive">
             <source>diapositive</source>
             <target>slide</target>
         </trans-unit>

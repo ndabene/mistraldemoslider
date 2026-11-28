@@ -60,15 +60,20 @@ class Mistraldemoslider extends Module
         $this->description = $this->l('Ne pas utiliser en production. Ceci est expérimental. Carrousel d’images expérimental pour la page d’accueil de la boutique.', 'mistraldemoslider');
         $this->confirmUninstall = $this->l('Voulez-vous vraiment désinstaller ce module ? Toutes les slides et leurs images seront supprimées définitivement.', 'mistraldemoslider');
 
-        // Plage alignée sur la cible du benchmark (PrestaShop 9.1.0) et sur les
-        // versions effectivement vérifiées en local (voir README.md).
-        $this->ps_versions_compliancy = ['min' => '9.1.0', 'max' => '9.1.0'];
+        // Compatible PrestaShop 9.x (vérifié en local sur 9.1 et 9.2).
+        $this->ps_versions_compliancy = ['min' => '9.1.0', 'max' => '9.99.99'];
     }
 
     public function install()
     {
         $ok = parent::install()
             && $this->registerHook('displayHome')
+            // Hook action exécuté dans initContent() AVANT display() : les
+            // assets enregistrés là sont présents dans la liste calculée par
+            // display() et donc bien pris en compte par le CCC (combine cache)
+            // du thème. displayHeader serait trop tard (rendu après
+            // $stylesheets/$javascript dans head.tpl).
+            && $this->registerHook('actionFrontControllerSetVariablesBefore')
             && $this->getSlideRepository()->installTables();
 
         if ($ok && !SlideImageService::createStorageDir()) {
@@ -103,8 +108,47 @@ class Mistraldemoslider extends Module
     }
 
     /**
+     * Assets front (CSS/JS) : enregistrés via actionFrontControllerSetVariablesBefore
+     * (exécuté avant que display() ne calcule $stylesheets/$javascript), donc
+     * inclus dans les bundles CCC du thème. On ne les enregistre que si la
+     * boutique courante a au moins une slide active.
+     */
+    public function hookActionFrontControllerSetVariablesBefore()
+    {
+        $idShop = (int) Shop::getContextShopID();
+        if ($idShop <= 0) {
+            return '';
+        }
+        if (empty($this->getSlideRepository()->getActiveSlides($idShop))) {
+            return '';
+        }
+
+        // Version filemtime passée via le paramètre natif `version` des asset
+        // managers (le navigateur recharge le CSS/JS à chaque modification du
+        // fichier). Ne PAS mettre de ?v= dans le chemin : getFullPath() des
+        // managers échouerait et l'asset serait ignoré.
+        $cssPath = _PS_MODULE_DIR_ . $this->name . '/views/css/slider.css';
+        $jsPath = _PS_MODULE_DIR_ . $this->name . '/views/js/slider.js';
+        $cssVersion = is_file($cssPath) ? (string) filemtime($cssPath) : $this->version;
+        $jsVersion = is_file($jsPath) ? (string) filemtime($jsPath) : $this->version;
+
+        $this->context->controller->registerStylesheet(
+            'module-mistraldemoslider',
+            'modules/' . $this->name . '/views/css/slider.css',
+            ['media' => 'all', 'priority' => 150, 'version' => $cssVersion]
+        );
+        $this->context->controller->registerJavascript(
+            'module-mistraldemoslider',
+            'modules/' . $this->name . '/views/js/slider.js',
+            ['position' => 'bottom', 'priority' => 150, 'version' => $jsVersion]
+        );
+
+        return '';
+    }
+
+    /**
      * Rendu front : uniquement les slides actives de la boutique courante,
-     * dans l'ordre défini en back-office. Sans slide, aucun bloc ni asset.
+     * dans l'ordre défini en back-office. Sans slide, aucun bloc.
      */
     public function hookDisplayHome()
     {
@@ -117,17 +161,6 @@ class Mistraldemoslider extends Module
         if (empty($slides)) {
             return '';
         }
-
-        $this->context->controller->registerStylesheet(
-            'module-mistraldemoslider',
-            'modules/' . $this->name . '/views/css/slider.css',
-            ['media' => 'all', 'priority' => 150]
-        );
-        $this->context->controller->registerJavascript(
-            'module-mistraldemoslider',
-            'modules/' . $this->name . '/views/js/slider.js',
-            ['position' => 'bottom', 'priority' => 150]
-        );
 
         $idLang = (int) $this->context->language->id;
         $idLangDefault = (int) Configuration::get('PS_LANG_DEFAULT');
@@ -166,6 +199,7 @@ class Mistraldemoslider extends Module
                 'prev' => $this->l('Diapositive précédente', 'mistraldemoslider'),
                 'next' => $this->l('Diapositive suivante', 'mistraldemoslider'),
                 'status' => $this->l('Diapositive %s sur %s', 'mistraldemoslider'),
+                'goto' => $this->l('Aller à la diapositive %s', 'mistraldemoslider'),
                 'slide' => $this->l('diapositive', 'mistraldemoslider'),
             ],
         ]);
