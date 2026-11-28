@@ -301,7 +301,7 @@ Décisions importantes et sources officielles :
 ### Écarts connus
 
 - **PHP 8.3.30 exécuté au lieu de la cible 8.4** (seul runtime disponible localement) : le code n'utilise aucune API spécifique à PHP 8.4 et reste compatible PHP ≥ 8.1 (contrainte composer du module) ; aucun avertissement de dépréciation émis par le module sur 8.3.
-- Les assets du thème classic et du thème admin ont dû être rebuildés (webpack) car l'archive GitHub du tag ne les embarque pas — sans impact sur le module.
+- Les assets du thème classic, du thème admin **et `themes/core.js`** (qui embarque jQuery, requis par le bundle `bottom-*.js` du thème classic) ont dû être rebuildés avec webpack car l'archive GitHub du tag ne les embarque pas — sans impact sur le module lui-même (son JS reste 100 % vanilla, sans jQuery).
 - Le ZIP a été testé par upload via le gestionnaire de modules de PS 9.1 (qui auto-installe à l'upload) ; l'installation manuelle « depuis le disque » suit le même chemin.
 - Serveur de test : `php -S` (intégré) avec GD/Fileinfo disponibles ; la protection du stockage hors webroot est structurelle (les images ne sont jamais sous la racine web et sont servies par le contrôleur front du module, qui vérifie boutique + statut actif et renvoie le bon `Content-Type`) — la règle « interdire l'exécution/le listing » d'un `.htaccess` n'est pas applicable ici puisque aucun fichier n'est exposé directement (valable aussi bien sous Nginx que Apache).
 
